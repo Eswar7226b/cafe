@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samyuktha Cafe | Vijayawada</title>
+<meta name="description" content="Samyuktha Cafe — premium coffee, fresh bakes & local fusion snacks in Vijayawada. A cozy, modern coffeehouse and community hub.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          cream:      '#F6EFE3',
+          'cream-2':  '#EFE5D2',
+          terracotta: '#C1602D',
+          'terracotta-dark': '#9C4A1F',
+          wood:       '#3B2A20',
+          'wood-light': '#5A4233',
+          olive:      '#6E7457',
+          gold:       '#C9973E',
+        },
+        fontFamily: {
+          display: ['Fraunces', 'serif'],
+          body: ['Inter', 'sans-serif'],
+          script: ['Caveat', 'cursive'],
+        },
+        boxShadow: {
+          soft: '0 10px 40px -10px rgba(59, 42, 32, 0.25)',
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  :root{ scroll-behavior: smooth; }
+  html{ scroll-behavior: smooth; }
+  body{ background:#F6EFE3; color:#3B2A20; }
+
+  /* Coffee-ring signature motif, used sparingly as a recurring brand mark */
+  .ring-stamp{
+    position:absolute;
+    border-radius:9999px;
+    border:2px solid currentColor;
+    opacity:.18;
+    pointer-events:none;
+  }
+  .ring-stamp.r2{ border-width:1.5px; opacity:.12; }
+
+  .eyebrow{
+    font-family:'Caveat', cursive;
+    font-weight:700;
+    color:#C1602D;
+    font-size:1.5rem;
+    line-height:1;
+    display:inline-block;
+    transform: rotate(-2deg);
+  }
+
+  .section-title{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+
+  /* nav link underline grow effect */
+  .nav-link{ position:relative; }
+  .nav-link::after{
+    content:'';
+    position:absolute; left:0; bottom:-4px;
+    width:0; height:2px; background:#C1602D;
+    transition: width .25s ease;
+  }
+  .nav-link:hover::after{ width:100%; }
+
+  /* card lift */
+  .menu-card{ transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+  .menu-card:hover{ transform: translateY(-6px); box-shadow: 0 18px 40px -16px rgba(59,42,32,.35); border-color:#C1602D; }
+
+  .gallery-item{ overflow:hidden; }
+  .gallery-item img{ transition: transform .6s ease, filter .6s ease; }
+  .gallery-item:hover img{ transform: scale(1.08); }
+
+  /* star interactivity */
+  .star-btn{ cursor:pointer; transition: transform .15s ease, color .15s ease; color:#D8CDBB; }
+  .star-btn:hover{ transform: scale(1.15); }
+  .star-btn.active{ color:#C9973E; }
+
+  /* tab pill active state */
+  .menu-tab{ transition: all .25s ease; }
+  .menu-tab.active{ background:#3B2A20; color:#F6EFE3; }
+
+  /* fade-up reveal */
+  .reveal{ opacity:0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform: translateY(0); }
+
+  /* steam animation for hero accent cup */
+  @keyframes steam{
+    0%{ transform: translateY(0) scaleX(1); opacity:.55; }
+    50%{ transform: translateY(-14px) scaleX(1.3); opacity:.85; }
+    100%{ transform: translateY(-28px) scaleX(0.8); opacity:0; }
+  }
+  .steam-puff{ animation: steam 2.6s ease-in-out infinite; }
+  .steam-puff:nth-child(2){ animation-delay: .5s; }
+  .steam-puff:nth-child(3){ animation-delay: 1s; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  ::selection{ background:#C9973E; color:#F6EFE3; }
+
+  /* custom scrollbar (subtle, optional) */
+  ::-webkit-scrollbar{ width:10px; }
+  ::-webkit-scrollbar-track{ background:#F6EFE3; }
+  ::-webkit-scrollbar-thumb{ background:#D8CDBB; border-radius:8px; }
+
+  textarea, input{ outline:none; }
+  textarea:focus, input:focus{ box-shadow: 0 0 0 3px rgba(193,96,45,.25); }
+
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline: 2px solid #C9973E; outline-offset: 2px;
+  }
+</style>
+</head>
+
+<body class="font-body antialiased">
+
+<!-- ============ NAVBAR ============ -->
+<header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+  <nav class="max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between py-4">
+    <a href="#home" class="flex items-center gap-3 group">
+      <span class="w-11 h-11 rounded-full bg-wood text-cream flex items-center justify-center font-display text-lg font-semibold border border-cream/20 group-hover:bg-terracotta transition-colors">SC</span>
+      <span class="leading-tight">
+        <span id="logoText" class="block font-display text-xl font-semibold tracking-tight transition-colors">Samyuktha Cafe</span>
+        <span id="logoSub" class="block text-[11px] uppercase tracking-[0.2em] transition-colors">Vijayawada</span>
+      </span>
+    </a>
+
+    <ul id="desktopNav" class="hidden md:flex items-center gap-9 font-medium text-sm">
+      <li><a href="#home" class="nav-link transition-colors">Home</a></li>
+      <li><a href="#menu" class="nav-link transition-colors">Menu</a></li>
+      <li><a href="#gallery" class="nav-link transition-colors">Gallery</a></li>
+      <li><a href="#reviews" class="nav-link transition-colors">Reviews</a></li>
+      <li><a href="#contact" class="nav-link transition-colors">Contact</a></li>
+    </ul>
+
+    <a href="#contact" id="navCta" class="hidden md:inline-flex items-center gap-2 bg-terracotta hover:bg-terracotta-dark text-cream text-sm font-semibold px-5 py-2.5 rounded-full transition-colors">
+      <i class="fa-solid fa-mug-saucer"></i> Book a Table
+    </a>
+
+    <button id="menuToggle" aria-label="Toggle menu" aria-expanded="false" class="md:hidden w-10 h-10 flex items-center justify-center rounded-full border border-wood/20 text-wood text-lg">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </nav>
+
+  <!-- mobile menu -->
+  <div id="mobileMenu" class="md:hidden hidden bg-cream border-t border-wood/10 shadow-soft">
+    <ul class="flex flex-col px-6 py-5 gap-4 text-wood font-medium">
+      <li><a href="#home" class="mobile-link block py-1">Home</a></li>
+      <li><a href="#menu" class="mobile-link block py-1">Menu</a></li>
+      <li><a href="#gallery" class="mobile-link block py-1">Gallery</a></li>
+      <li><a href="#reviews" class="mobile-link block py-1">Reviews</a></li>
+      <li><a href="#contact" class="mobile-link block py-1">Contact</a></li>
+      <li><a href="#contact" class="mobile-link inline-flex items-center gap-2 bg-terracotta text-cream px-5 py-2.5 rounded-full w-fit mt-1"><i class="fa-solid fa-mug-saucer"></i> Book a Table</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="home" class="relative min-h-screen flex items-end md:items-center pt-28 pb-16 md:py-0 overflow-hidden">
+  <div class="absolute inset-0">
+    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1600&q=80" alt="Warm, cozy cafe interior with wooden furnishings" class="w-full h-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-t from-wood via-wood/70 to-wood/30"></div>
+    <div class="absolute inset-0 bg-wood/20"></div>
+  </div>
+
+  <div class="ring-stamp text-cream w-72 h-72 -top-10 -right-10 hidden md:block"></div>
+  <div class="ring-stamp r2 text-cream w-52 h-52 -top-2 -right-2 hidden md:block"></div>
+
+  <div class="relative max-w-7xl mx-auto px-5 md:px-8 w-full">
+    <div class="max-w-2xl">
+      <span class="eyebrow text-gold">Freshly brewed since day one</span>
+      <h1 class="section-title text-cream text-4xl sm:text-5xl md:text-6xl mt-3 leading-[1.08]">
+        Experience the Finest <span class="italic text-terracotta">Coffee</span> in Vijayawada
+      </h1>
+      <p class="text-cream/85 text-base md:text-lg mt-6 max-w-lg leading-relaxed">
+        Step into a cozy corner of warm wood, slow mornings, and the smell of fresh roast — where every cup is poured with care and every visit feels like home.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-4 mt-9">
+        <a href="#menu" class="inline-flex items-center gap-2 bg-terracotta hover:bg-terracotta-dark text-cream font-semibold px-7 py-3.5 rounded-full transition-colors shadow-soft">
+          View Menu <i class="fa-solid fa-arrow-right text-sm"></i>
+        </a>
+        <a href="#contact" class="inline-flex items-center gap-2 border border-cream/50 hover:bg-cream hover:text-wood text-cream font-semibold px-7 py-3.5 rounded-full transition-colors">
+          Book a Table
+        </a>
+      </div>
+
+      <div class="flex items-center gap-6 mt-12 text-cream/80 text-sm">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-star text-gold"></i>
+          <span>4.8/5 from 600+ guests</span>
+        </div>
+        <div class="hidden sm:flex items-center gap-2">
+          <i class="fa-solid fa-location-dot text-gold"></i>
+          <span>MG Road, Vijayawada</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- floating coffee cup accent with steam, desktop only -->
+  <div class="hidden lg:flex absolute bottom-16 right-16 flex-col items-center">
+    <div class="flex gap-1 mb-1">
+      <span class="steam-puff w-1.5 h-5 bg-cream/50 rounded-full"></span>
+      <span class="steam-puff w-1.5 h-6 bg-cream/50 rounded-full"></span>
+      <span class="steam-puff w-1.5 h-5 bg-cream/50 rounded-full"></span>
+    </div>
+    <i class="fa-solid fa-mug-hot text-cream/70 text-4xl"></i>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="relative py-24 md:py-32 bg-cream overflow-hidden">
+  <div class="ring-stamp text-terracotta w-64 h-64 -left-24 top-10"></div>
+
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid md:grid-cols-2 gap-14 items-center">
+    <div class="reveal relative">
+      <div class="rounded-[2rem] overflow-hidden shadow-soft">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80" alt="Barista pouring latte art into a warm cup" class="w-full h-[420px] object-cover">
+      </div>
+      <div class="absolute -bottom-8 -right-6 bg-wood text-cream rounded-2xl px-6 py-5 shadow-soft hidden sm:block">
+        <p class="font-display text-3xl font-semibold leading-none">7+</p>
+        <p class="text-xs uppercase tracking-wider text-cream/70 mt-1">Years brewing<br>in Vijayawada</p>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <span class="eyebrow">Our story</span>
+      <h2 class="section-title text-3xl md:text-4xl mt-3 mb-6">A neighbourhood built around one good cup</h2>
+      <p class="text-wood-light leading-relaxed mb-4">
+        Samyuktha Cafe started with a simple idea — that Vijayawada deserved a place where filter coffee traditions meet modern brewing craft. We roast with intention, source our beans from Araku Valley estates, and bake fresh every single morning.
+      </p>
+      <p class="text-wood-light leading-relaxed mb-8">
+        But beyond the coffee, this is a space we built for you: for early meetings, slow Sunday reads, first dates, and long conversations with old friends. Every wooden table, every olive-green cushion, every cup is part of that welcome.
+      </p>
+
+      <div class="grid grid-cols-3 gap-4">
+        <div class="text-center bg-cream-2 rounded-2xl py-5 px-2 border border-wood/10">
+          <i class="fa-solid fa-seedling text-olive text-xl mb-2"></i>
+          <p class="text-xs font-semibold text-wood-light">Locally Sourced</p>
+        </div>
+        <div class="text-center bg-cream-2 rounded-2xl py-5 px-2 border border-wood/10">
+          <i class="fa-solid fa-fire text-terracotta text-xl mb-2"></i>
+          <p class="text-xs font-semibold text-wood-light">Fresh Roasted</p>
+        </div>
+        <div class="text-center bg-cream-2 rounded-2xl py-5 px-2 border border-wood/10">
+          <i class="fa-solid fa-people-roof text-gold text-xl mb-2"></i>
+          <p class="text-xs font-semibold text-wood-light">Community First</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENU ============ -->
+<section id="menu" class="relative py-24 md:py-32 bg-wood text-cream overflow-hidden">
+  <div class="ring-stamp text-cream w-80 h-80 -bottom-24 -right-20"></div>
+
+  <div class="max-w-7xl mx-auto px-5 md:px-8 relative">
+    <div class="text-center max-w-xl mx-auto reveal">
+      <span class="eyebrow">What we're pouring</span>
+      <h2 class="section-title text-3xl md:text-4xl mt-3">Our Featured Menu</h2>
+      <p class="text-cream/70 mt-4">Handpicked classics and a few fusion surprises — crafted fresh, every day.</p>
+    </div>
+
+    <!-- tabs -->
+    <div id="menuTabs" class="flex flex-wrap justify-center gap-3 mt-10 mb-12">
+      <button data-cat="coffee" class="menu-tab active px-5 py-2.5 rounded-full text-sm font-semibold bg-cream/10 border border-cream/20">Coffee</button>
+      <button data-cat="teas" class="menu-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-cream/10 border border-cream/20">Teas</button>
+      <button data-cat="breakfast" class="menu-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-cream/10 border border-cream/20">Breakfast</button>
+      <button data-cat="desserts" class="menu-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-cream/10 border border-cream/20">Desserts</button>
+    </div>
+
+    <div id="menuGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery" class="relative py-24 md:py-32 bg-cream overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="text-center max-w-xl mx-auto reveal mb-14">
+      <span class="eyebrow">A peek inside</span>
+      <h2 class="section-title text-3xl md:text-4xl mt-3">Moments from the Cafe</h2>
+      <p class="text-wood-light mt-4">From the first pour to the last sip — a look at life at Samyuktha.</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-5 auto-rows-[160px] md:auto-rows-[220px]">
+      <div class="gallery-item rounded-2xl row-span-2 col-span-1 reveal">
+        <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=800&q=80" alt="Cozy cafe interior with warm lighting and wooden seating" class="w-full h-full object-cover">
+      </div>
+      <div class="gallery-item rounded-2xl reveal">
+        <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=800&q=80" alt="Detailed latte art in a ceramic cup" class="w-full h-full object-cover">
+      </div>
+      <div class="gallery-item rounded-2xl reveal">
+        <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=800&q=80" alt="Plate of premium baked desserts" class="w-full h-full object-cover">
+      </div>
+      <div class="gallery-item rounded-2xl row-span-2 reveal">
+        <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=800&q=80" alt="Happy customers enjoying coffee together" class="w-full h-full object-cover">
+      </div>
+      <div class="gallery-item rounded-2xl reveal">
+        <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=800&q=80" alt="Freshly roasted coffee beans" class="w-full h-full object-cover">
+      </div>
+      <div class="gallery-item rounded-2xl col-span-2 md:col-span-1 reveal">
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80" alt="Fresh pastries on display" class="w-full h-full object-cover">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section id="reviews" class="relative py-24 md:py-32 bg-cream-2 overflow-hidden">
+  <div class="ring-stamp text-olive w-72 h-72 top-0 -right-16"></div>
+
+  <div class="max-w-7xl mx-auto px-5 md:px-8 relative">
+    <div class="text-center max-w-xl mx-auto reveal mb-14">
+      <span class="eyebrow">Loved by locals</span>
+      <h2 class="section-title text-3xl md:text-4xl mt-3">What Our Guests Say</h2>
+      <p class="text-wood-light mt-4">Real words from the regulars who make this place feel like home.</p>
+    </div>
+
+    <div id="reviewsList" class="grid md:grid-cols-3 gap-6 mb-16"></div>
+
+    <!-- review form -->
+    <div class="max-w-2xl mx-auto bg-cream rounded-3xl shadow-soft p-7 md:p-10 border border-wood/10 reveal">
+      <h3 class="section-title text-2xl mb-1">Share your experience</h3>
+      <p class="text-wood-light text-sm mb-6">We'd love to hear how your visit went.</p>
+
+      <form id="reviewForm" class="space-y-5">
+        <div>
+          <label for="reviewName" class="block text-sm font-semibold mb-1.5">Your name</label>
+          <input id="reviewName" type="text" required placeholder="e.g. Lakshmi Rao" class="w-full bg-cream-2 border border-wood/15 rounded-xl px-4 py-3 text-sm">
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-1.5">Your rating</label>
+          <div id="starInput" class="flex gap-2 text-2xl">
+            <i class="fa-solid fa-star star-btn" data-value="1"></i>
+            <i class="fa-solid fa-star star-btn" data-value="2"></i>
+            <i class="fa-solid fa-star star-btn" data-value="3"></i>
+            <i class="fa-solid fa-star star-btn" data-value="4"></i>
+            <i class="fa-solid fa-star star-btn" data-value="5"></i>
+          </div>
+          <p id="ratingError" class="text-terracotta text-xs mt-1.5 hidden">Please select a star rating.</p>
+        </div>
+
+        <div>
+          <label for="reviewText" class="block text-sm font-semibold mb-1.5">Your review</label>
+          <textarea id="reviewText" required rows="4" placeholder="Tell us about your visit..." class="w-full bg-cream-2 border border-wood/15 rounded-xl px-4 py-3 text-sm resize-none"></textarea>
+        </div>
+
+        <button type="submit" class="inline-flex items-center gap-2 bg-terracotta hover:bg-terracotta-dark text-cream font-semibold px-7 py-3.5 rounded-full transition-colors">
+          Submit Review <i class="fa-solid fa-paper-plane text-sm"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="relative py-24 md:py-32 bg-wood text-cream overflow-hidden">
+  <div class="ring-stamp text-cream w-72 h-72 -bottom-20 -left-16"></div>
+
+  <div class="max-w-7xl mx-auto px-5 md:px-8 relative">
+    <div class="text-center max-w-xl mx-auto reveal mb-14">
+      <span class="eyebrow">Find us</span>
+      <h2 class="section-title text-3xl md:text-4xl mt-3">Visit Samyuktha Cafe</h2>
+      <p class="text-cream/70 mt-4">Pull up a chair — we keep the kettle on every day of the week.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-10">
+      <!-- left: details + map -->
+      <div class="reveal space-y-6">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="bg-cream/5 border border-cream/15 rounded-2xl p-5">
+            <i class="fa-solid fa-location-dot text-terracotta text-lg mb-2"></i>
+            <p class="font-semibold text-sm mb-1">Address</p>
+            <p class="text-cream/70 text-sm leading-relaxed">12-34-56, MG Road,<br>Near Benz Circle,<br>Vijayawada, AP 520010</p>
+          </div>
+          <div class="bg-cream/5 border border-cream/15 rounded-2xl p-5">
+            <i class="fa-solid fa-clock text-terracotta text-lg mb-2"></i>
+            <p class="font-semibold text-sm mb-1">Hours</p>
+            <p class="text-cream/70 text-sm leading-relaxed">Mon – Sun<br>8:00 AM – 11:00 PM</p>
+          </div>
+          <div class="bg-cream/5 border border-cream/15 rounded-2xl p-5">
+            <i class="fa-solid fa-phone text-terracotta text-lg mb-2"></i>
+            <p class="font-semibold text-sm mb-1">Phone</p>
+            <p class="text-cream/70 text-sm leading-relaxed">+91 98765 43210</p>
+          </div>
+          <div class="bg-cream/5 border border-cream/15 rounded-2xl p-5">
+            <i class="fa-solid fa-envelope text-terracotta text-lg mb-2"></i>
+            <p class="font-semibold text-sm mb-1">Email</p>
+            <p class="text-cream/70 text-sm leading-relaxed">hello@samyukthacafe.in</p>
+          </div>
+        </div>
+
+        <!-- map placeholder -->
+        <div class="rounded-2xl overflow-hidden border border-cream/15 h-64 relative">
+          <iframe
+            title="Samyuktha Cafe location map"
+            src="https://maps.google.com/maps?q=Benz%20Circle%2C%20Vijayawada&t=&z=14&ie=UTF8&iwloc=&output=embed"
+            class="w-full h-full grayscale-[20%] contrast-110"
+            style="border:0;" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+        <div class="flex items-center gap-4 pt-1">
+          <a href="#" aria-label="Instagram" class="w-11 h-11 rounded-full bg-cream/10 hover:bg-terracotta flex items-center justify-center transition-colors"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Facebook" class="w-11 h-11 rounded-full bg-cream/10 hover:bg-terracotta flex items-center justify-center transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Google Maps" class="w-11 h-11 rounded-full bg-cream/10 hover:bg-terracotta flex items-center justify-center transition-colors"><i class="fa-solid fa-map-location-dot"></i></a>
+        </div>
+      </div>
+
+      <!-- right: contact form -->
+      <div class="reveal bg-cream text-wood rounded-3xl shadow-soft p-7 md:p-10">
+        <h3 class="section-title text-2xl mb-1">Send us a message</h3>
+        <p class="text-wood-light text-sm mb-6">Questions, feedback, or a table for ten — we'll get back within a day.</p>
+
+        <form id="contactForm" class="space-y-5">
+          <div>
+            <label for="contactName" class="block text-sm font-semibold mb-1.5">Name</label>
+            <input id="contactName" type="text" required placeholder="Your full name" class="w-full bg-cream-2 border border-wood/15 rounded-xl px-4 py-3 text-sm">
+          </div>
+          <div>
+            <label for="contactEmail" class="block text-sm font-semibold mb-1.5">Email</label>
+            <input id="contactEmail" type="email" required placeholder="you@example.com" class="w-full bg-cream-2 border border-wood/15 rounded-xl px-4 py-3 text-sm">
+          </div>
+          <div>
+            <label for="contactMessage" class="block text-sm font-semibold mb-1.5">Message</label>
+            <textarea id="contactMessage" required rows="4" placeholder="How can we help?" class="w-full bg-cream-2 border border-wood/15 rounded-xl px-4 py-3 text-sm resize-none"></textarea>
+          </div>
+          <button type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-terracotta hover:bg-terracotta-dark text-cream font-semibold px-7 py-3.5 rounded-full transition-colors">
+            Send Message <i class="fa-solid fa-paper-plane text-sm"></i>
+          </button>
+          <p id="contactSuccess" class="hidden text-olive text-sm font-medium text-center pt-1">
+            <i class="fa-solid fa-circle-check mr-1"></i> Thanks! Your message has been sent.
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-[#2B1E16] text-cream/70 py-10">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
+    <div class="flex items-center gap-3">
+      <span class="w-9 h-9 rounded-full bg-cream/10 flex items-center justify-center font-display text-sm font-semibold">SC</span>
+      <span>© <span id="year"></span> Samyuktha Cafe, Vijayawada. All rights reserved.</span>
+    </div>
+    <p class="text-cream/50">Brewed with care, served with warmth.</p>
+  </div>
+</footer>
+
+<!-- toast for review submission -->
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-wood text-cream px-6 py-3 rounded-full shadow-soft text-sm font-medium opacity-0 pointer-events-none transition-all duration-300 z-[60] flex items-center gap-2">
+  <i class="fa-solid fa-circle-check text-gold"></i> <span id="toastText">Review added — thank you!</span>
+</div>
+
+<script>
+/* ===================== DATA ===================== */
+const MENU = {
+  coffee: [
+    { name: "Samyuktha Signature Filter Coffee", desc: "Traditional South Indian decoction, frothy and strong, served the authentic way.", price: 120 },
+    { name: "Classic Cappuccino", desc: "Velvety steamed milk over rich espresso, dusted with cocoa.", price: 160 },
+    { name: "Caramel Hazelnut Latte", desc: "Smooth espresso with caramel and hazelnut, topped with whipped cream.", price: 190 },
+    { name: "Cold Brew Tonic", desc: "Slow-steeped cold brew topped with tonic water and citrus.", price: 210 },
+    { name: "Mocha Affogato", desc: "A scoop of vanilla gelato drowned in hot espresso and dark chocolate.", price: 220 },
+    { name: "Single Origin Pour Over", desc: "Hand-poured, sourced from the Araku Valley coffee estates.", price: 240 },
+  ],
+  teas: [
+    { name: "Masala Chai", desc: "Spiced milk tea brewed slow with cardamom, ginger and cloves.", price: 90 },
+    { name: "Jasmine Green Tea", desc: "Delicate floral notes, light, fragrant and refreshing.", price: 130 },
+    { name: "Hibiscus Iced Tea", desc: "Tart and vibrant, served chilled with a sprig of mint.", price: 150 },
+    { name: "Tulsi Honey Tea", desc: "Soothing holy basil tea, gently sweetened with raw honey.", price: 110 },
+  ],
+  breakfast: [
+    { name: "Andhra-Style Avocado Toast", desc: "Toasted sourdough, smashed avocado, podi spice, pickled onions.", price: 220 },
+    { name: "Classic Eggs Benedict", desc: "Poached eggs, silky hollandaise, toasted English muffin.", price: 260 },
+    { name: "Ragi Pancakes", desc: "Fluffy finger-millet pancakes drizzled with warm jaggery syrup.", price: 190 },
+    { name: "Masala Omelette Wrap", desc: "Spiced onion-tomato omelette wrapped soft with mint chutney.", price: 170 },
+  ],
+  desserts: [
+    { name: "Belgian Chocolate Brownie", desc: "Dense and fudgy, served warm with a scoop of vanilla ice cream.", price: 160 },
+    { name: "Mango Mascarpone Tart", desc: "Seasonal mango layered over a silky mascarpone base.", price: 190 },
+    { name: "Filter Coffee Tiramisu", desc: "An Italian classic, reimagined with our house filter coffee.", price: 210 },
+    { name: "Rose Pista Kulfi Cake", desc: "Layers of rose, pistachio, and traditional kulfi flavour.", price: 180 },
+  ],
+};
+
+const INITIAL_REVIEWS = [
+  { name: "Priya Reddy", rating: 5, text: "My Sunday mornings now revolve around the filter coffee here. The ambiance feels like a warm hug — wooden tables, soft music, and the staff actually remember your order." },
+  { name: "Karthik M.", rating: 5, text: "Best cappuccino in Vijayawada, hands down. The ragi pancakes are a close second favourite. This place has genuinely become our team's go-to for work meetings." },
+  { name: "Ananya Sastry", rating: 4, text: "Lovely cozy spot with great desserts — the mango mascarpone tart is unreal. Gets a little busy on weekend evenings, so I'd recommend going early." },
+];
+
+/* ===================== NAVBAR SCROLL STATE ===================== */
+const navbar = document.getElementById('navbar');
+const logoText = document.getElementById('logoText');
+const logoSub = document.getElementById('logoSub');
+const navLinks = document.querySelectorAll('#desktopNav .nav-link');
+const menuToggleBtn = document.getElementById('menuToggle');
+
+function setNavState(scrolled){
+  if(scrolled){
+    navbar.classList.add('bg-cream/95','backdrop-blur','shadow-soft');
+    logoText.classList.remove('text-cream'); logoText.classList.add('text-wood');
+    logoSub.classList.remove('text-cream/70'); logoSub.classList.add('text-terracotta');
+    navLinks.forEach(l => { l.classList.remove('text-cream'); l.classList.add('text-wood'); });
+    menuToggleBtn.classList.remove('text-cream','border-cream/40');
+    menuToggleBtn.classList.add('text-wood','border-wood/20');
+  } else {
+    navbar.classList.remove('bg-cream/95','backdrop-blur','shadow-soft');
+    logoText.classList.add('text-cream'); logoText.classList.remove('text-wood');
+    logoSub.classList.add('text-cream/70'); logoSub.classList.remove('text-terracotta');
+    navLinks.forEach(l => { l.classList.add('text-cream'); l.classList.remove('text-wood'); });
+    menuToggleBtn.classList.add('text-cream','border-cream/40');
+    menuToggleBtn.classList.remove('text-wood','border-wood/20');
+  }
+}
+setNavState(false);
+window.addEventListener('scroll', () => setNavState(window.scrollY > 40), { passive:true });
+
+/* ===================== MOBILE MENU ===================== */
+const mobileMenu = document.getElementById('mobileMenu');
+menuToggleBtn.addEventListener('click', () => {
+  const isOpen = !mobileMenu.classList.contains('hidden');
+  mobileMenu.classList.toggle('hidden');
+  menuToggleBtn.setAttribute('aria-expanded', String(!isOpen));
+  menuToggleBtn.innerHTML = isOpen ? '<i class="fa-solid fa-bars"></i>' : '<i class="fa-solid fa-xmark"></i>';
+});
+document.querySelectorAll('.mobile-link').forEach(link => {
+  link.addEventListener('click', () => {
+    mobileMenu.classList.add('hidden');
+    menuToggleBtn.setAttribute('aria-expanded','false');
+    menuToggleBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+  });
+});
+
+/* ===================== SMOOTH SCROLL (with fixed-nav offset) ===================== */
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e){
+    const targetId = this.getAttribute('href');
+    if(targetId.length < 2) return;
+    const target = document.querySelector(targetId);
+    if(!target) return;
+    e.preventDefault();
+    const offset = 84;
+    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top, behavior:'smooth' });
+  });
+});
+
+/* ===================== MENU RENDER ===================== */
+const menuGrid = document.getElementById('menuGrid');
+const menuTabs = document.querySelectorAll('.menu-tab');
+
+function renderMenu(category){
+  menuGrid.innerHTML = MENU[category].map(item => `
+    <div class="menu-card bg-cream/[0.06] border border-cream/15 rounded-2xl p-6">
+      <div class="flex items-start justify-between gap-4 mb-2">
+        <h3 class="font-display text-lg font-semibold leading-snug">${item.name}</h3>
+        <span class="shrink-0 font-display text-terracotta font-semibold text-lg">₹${item.price}</span>
+      </div>
+      <p class="text-cream/65 text-sm leading-relaxed">${item.desc}</p>
+    </div>
+  `).join('');
+}
+renderMenu('coffee');
+
+menuTabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    menuTabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    renderMenu(tab.dataset.cat);
+  });
+});
+
+/* ===================== REVIEWS RENDER ===================== */
+const reviewsList = document.getElementById('reviewsList');
+
+function starsHtml(rating){
+  let html = '';
+  for(let i=1;i<=5;i++){
+    html += `<i class="fa-solid fa-star ${i <= rating ? 'text-gold' : 'text-wood/20'} text-sm"></i>`;
+  }
+  return html;
+}
+
+function reviewCard(review, isNew=false){
+  const initials = review.name.split(' ').map(w => w[0]).slice(0,2).join('').toUpperCase();
+  const card = document.createElement('div');
+  card.className = `bg-cream rounded-2xl p-6 border border-wood/10 shadow-soft ${isNew ? 'reveal' : ''}`;
+  card.innerHTML = `
+    <div class="flex gap-1 mb-3">${starsHtml(review.rating)}</div>
+    <p class="text-wood-light text-sm leading-relaxed mb-5">"${review.text}"</p>
+    <div class="flex items-center gap-3">
+      <span class="w-10 h-10 rounded-full bg-olive/15 text-olive font-display font-semibold flex items-center justify-center text-sm">${initials}</span>
+      <span class="font-semibold text-sm">${review.name}</span>
+    </div>
+  `;
+  return card;
+}
+
+INITIAL_REVIEWS.forEach(r => reviewsList.appendChild(reviewCard(r)));
+
+/* ===================== STAR RATING INPUT ===================== */
+const starInput = document.getElementById('starInput');
+const starButtons = starInput.querySelectorAll('.star-btn');
+const ratingError = document.getElementById('ratingError');
+let selectedRating = 0;
+
+function paintStars(value){
+  starButtons.forEach(btn => {
+    const v = Number(btn.dataset.value);
+    btn.classList.toggle('active', v <= value);
+  });
+}
+
+starButtons.forEach(btn => {
+  btn.addEventListener('mouseenter', () => paintStars(Number(btn.dataset.value)));
+  btn.addEventListener('click', () => {
+    selectedRating = Number(btn.dataset.value);
+    paintStars(selectedRating);
+    ratingError.classList.add('hidden');
+  });
+});
+starInput.addEventListener('mouseleave', () => paintStars(selectedRating));
+
+/* ===================== REVIEW FORM SUBMIT ===================== */
+const reviewForm = document.getElementById('reviewForm');
+const toast = document.getElementById('toast');
+const toastText = document.getElementById('toastText');
+let toastTimer;
+
+function showToast(message){
+  toastText.textContent = message;
+  toast.classList.remove('opacity-0','pointer-events-none');
+  toast.classList.add('opacity-100');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('opacity-100');
+    toast.classList.add('opacity-0','pointer-events-none');
+  }, 3000);
+}
+
+reviewForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+
+  if(selectedRating === 0){
+    ratingError.classList.remove('hidden');
+    return;
+  }
+
+  const name = document.getElementById('reviewName').value.trim();
+  const text = document.getElementById('reviewText').value.trim();
+  if(!name || !text) return;
+
+  const newCard = reviewCard({ name, rating: selectedRating, text }, true);
+  reviewsList.prepend(newCard);
+  requestAnimationFrame(() => newCard.classList.add('in'));
+
+  showToast('Thank you! Your review has been posted.');
+
+  reviewForm.reset();
+  selectedRating = 0;
+  paintStars(0);
+});
+
+/* ===================== CONTACT FORM SUBMIT ===================== */
+const contactForm = document.getElementById('contactForm');
+const contactSuccess = document.getElementById('contactSuccess');
+
+contactForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  contactSuccess.classList.remove('hidden');
+  contactForm.reset();
+  setTimeout(() => contactSuccess.classList.add('hidden'), 4500);
+});
+
+/* ===================== SCROLL REVEAL ===================== */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('in');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ===================== FOOTER YEAR ===================== */
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
